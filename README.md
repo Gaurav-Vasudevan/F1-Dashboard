@@ -4,7 +4,7 @@ A historical F1 timing and strategy dashboard. Personal portfolio project.
 
 **Stack:** FastAPI (Python) backend · React + Vite frontend · Recharts for charts · SQLite for dev (swap for Postgres in prod) · Data from the [Jolpica-F1 API](https://api.jolpi.ca) (Ergast-compatible).
 
-![Gap to leader chart](docs/gap-chart.png)
+![Gap to leader chart](Docs/gap-chart.png)
 
 
 ## Features
