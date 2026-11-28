@@ -10,7 +10,7 @@ export default function LapTimeChart({ chartData, driverCodes, yLabel = 'Lap tim
 
   return (
     <ResponsiveContainer width="100%" height={400}>
-      <LineChart data={chartData} margin={{ top: 10, right: 20, left: 20, bottom: 20 }}>
+      <LineChart data={chartData} margin={{ top: 20, right: 20, left: 20, bottom: 20 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#2c2c3a" />
         <XAxis
           dataKey="lap"
@@ -28,7 +28,7 @@ export default function LapTimeChart({ chartData, driverCodes, yLabel = 'Lap tim
           contentStyle={{ background: '#1f1f2b', border: '1px solid #33333f' }}
           formatter={(value) => (value != null ? `${value.toFixed(3)}s` : 'N/A')}
         />
-        <Legend />
+        <Legend verticalAlign="top" height={36} />
         {driverCodes.map((code, i) => (
           <Line
             key={code}

@@ -1,20 +1,3 @@
-/**
- * Converts an F1 lap time string like "1:32.456" or "32.456" into seconds.
- * Returns null if the string can't be parsed (missing lap, DNF, etc).
- */
-export function lapTimeToSeconds(timeStr) {
-  if (!timeStr) return null
-
-  const parts = timeStr.split(':')
-  if (parts.length === 2) {
-    const [minutes, seconds] = parts
-    return parseInt(minutes, 10) * 60 + parseFloat(seconds)
-  }
-  if (parts.length === 1) {
-    return parseFloat(parts[0])
-  }
-  return null
-}
 export function computeGapToLeader(chartData, driverCodes) {
     const cumulativeTotals = {}
     driverCodes.forEach((driverCode) => (cumulativeTotals[driverCode] = 0))
@@ -29,8 +12,14 @@ export function computeGapToLeader(chartData, driverCodes) {
             }
         })
 
-        // Step 2: find the leader's cumulative time (new code goes here)
-        // Step 3: build the gap row (after that)
+        const leaderTime = Math.min(...Object.values(cumulativeTotals))
+
+        const gapRow = { lap: lapRow.lap }
+        driverCodes.forEach((driverCode) => {
+            gapRow[driverCode] = cumulativeTotals[driverCode] - leaderTime
+        })
+
+        gapData.push(gapRow)
     }
 
     return gapData
