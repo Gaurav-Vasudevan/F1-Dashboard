@@ -43,7 +43,7 @@ class JolpicaClient:
 
     async def get_lap_times(self, season: str, round_: str, driver_id: str) -> list[dict]:
         """Lap-by-lap times for one driver in one race — used for pace charts."""
-        data = await self._get(f"/{season}/{round_}/drivers/{driver_id}/laps")
+        data = await self._get(f"/{season}/{round_}/drivers/{driver_id}/laps", params={"limit": 100})
         races = data.get("MRData", {}).get("RaceTable", {}).get("Races", [])
         if not races:
             return []

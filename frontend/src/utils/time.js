@@ -1,26 +1,19 @@
-export function computeGapToLeader(chartData, driverCodes) {
-    const cumulativeTotals = {}
-    driverCodes.forEach((driverCode) => (cumulativeTotals[driverCode] = 0))
 
-    const gapData = []
+export function lapTimeToSeconds(timeStr) {
+  if (!timeStr) return null
 
-    for (const lapRow of chartData) {
-        driverCodes.forEach((driverCode) => {
-            const driverLapTime = lapRow[driverCode]
-            if (driverLapTime !== undefined) {
-                cumulativeTotals[driverCode] += driverLapTime
-            }
-        })
-
-        const leaderTime = Math.min(...Object.values(cumulativeTotals))
-
-        const gapRow = { lap: lapRow.lap }
-        driverCodes.forEach((driverCode) => {
-            gapRow[driverCode] = cumulativeTotals[driverCode] - leaderTime
-        })
-
-        gapData.push(gapRow)
-    }
-
-    return gapData
+  const parts = timeStr.split(':')
+  if (parts.length === 2) {
+    const [minutes, seconds] = parts
+    return parseInt(minutes, 10) * 60 + parseFloat(seconds)
+  }
+  if (parts.length === 1) {
+    return parseFloat(parts[0])
+  }
+  return null
+}
+export function secondsToLapTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds/60)
+  const seconds = totalSeconds % 60
+  return `${minutes}:${seconds.toFixed(3).padStart(6, '0')}`
 }
